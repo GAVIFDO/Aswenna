@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #FAF8F3;
+  --bg-card: #FFFFFF;
+  --bg-linen: #F3EFE6;
+  --bg-paddy-tint: #EDF3EF;
+  --bg-terracotta-tint: #FAF0EB;
+  --bg-amber-tint: #FBF4E4;
+  --border-warm: #E6E0D4;
+  --border-warm-strong: #D5CCB9;
+  --color-paddy: #1B4332;
+  --color-paddy-hover: #143326;
+  --color-terracotta: #C85A32;
+  --color-terracotta-hover: #B14B26;
+  --color-amber: #C98A2C;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+}
+
+@theme inline {
+  --color-ivory: #FAF8F3;
+  --color-card: #FFFFFF;
+  --color-linen: #F3EFE6;
+  --color-paddy: #1B4332;
+  --color-paddy-hover: #143326;
+  --color-paddy-tint: #EDF3EF;
+  --color-terracotta: #C85A32;
+  --color-terracotta-hover: #B14B26;
+  --color-terracotta-tint: #FAF0EB;
+  --color-harvest-amber: #C98A2C;
+  --color-amber-tint: #FBF4E4;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-warm: #E6E0D4;
+  --color-warm-strong: #D5CCB9;
+
+  --font-display: var(--font-fraunces), Georgia, Cambria, serif;
+  --font-serif: var(--font-fraunces), Georgia, Cambria, serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 12px rgba(28, 25, 23, 0.03);
+  --shadow-card-hover: 0 4px 14px rgba(28, 25, 23, 0.07), 0 1px 3px rgba(28, 25, 23, 0.04);
+  --shadow-modal: 0 20px 44px -12px rgba(28, 25, 23, 0.22), 0 4px 12px rgba(28, 25, 23, 0.08);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--color-ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fraunces), Georgia, Cambria, serif;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: #1B4332;
+    color: #FAF8F3;
+  }
+}
+
+.tabular-data {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-enter {
+  animation: toast-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-enter {
+  animation: drawer-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
